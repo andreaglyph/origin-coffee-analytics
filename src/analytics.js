@@ -26,18 +26,45 @@ function unidadesVendidas(ventas) {
     return total;
 }
 
+function ventaMayor(ventas) {
+  let mayorRegistro = null;
+  let montoMaximo = -1;
+ 
+  for (const venta of ventas) {
+    if (venta.cantidad > 0) {
+      const montoActual = valorVenta(venta);
+      if (montoActual > montoMaximo) {
+        montoMaximo = montoActual;
+        mayorRegistro = venta;
+      }
+    }
+  }
+  return mayorRegistro;
+}
+
+function ticketPromedio(ventas){
+    let count = 0;
+    let acc = 0;
+
+    for (const v of ventas){
+        if(v.cantidad == 0) continue;
+        acc += valorVenta(v);
+        count ++;
+    }
+    return acc / ventas.length;
+}
+
 function ventasPorCiudad(ventas, ciudad) {
     if (!ciudad || typeof ciudad !== "string") return 0;
 
-    const buscada = ciudad.trim().toLowerCase();
+    const buscar = ciudad.trim().toLowerCase();
     let total = 0;
 
     for (const venta of ventas) {
-        if (venta.ciudad.trim().toLowerCase() === buscada) {
+        if (venta.ciudad.trim().toLowerCase() === buscar) {
             total += valorVenta(venta);
         }
     }
-
     return total;
 }
 
