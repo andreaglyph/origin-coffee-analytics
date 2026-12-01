@@ -246,3 +246,72 @@ En cambio, primeraVenta mantuvo siempre una operación, incluso cuando el arregl
 - totalPorCiudad – O(n): porque recorre las ventas y agrupa los valores según la ciudad.
 
 - primeraVenta – O(1): porque accede directamente al primer elemento del arreglo.
+
+MINIRETO 6 - ANALISIS DE CLIENTES RECURRENTES
+
+1. VERIFICACION DE LA FUNCION
+
+Primero agregué la función clientesRecurrentes() al archivo analytics.js. Su objetivo es identificar los clientes que han realizado más de una compra.
+
+Para comprobar que funcionaba correctamente, utilicé las 12 ventas originales del Día 1. Al ejecutar checkRecurring.js, obtuve como resultado los clientes C01, C02 y C03. Con esto confirmé que la función estaba identificando correctamente las compras repetidas.
+
+2. TRAZA Y ANALISIS DE COMPARACIONES
+
+La función utiliza dos ciclos for anidados. El primero recorre las ventas y el segundo compara cada venta con las siguientes.
+
+Con un arreglo de 5 ventas se realizan 10 comparaciones entre pares:
+
+4 + 3 + 2 + 1 = 10
+
+La fórmula general de comparaciones entre pares es:
+
+n(n - 1) / 2
+
+Esto demuestra que la cantidad de comparaciones crece de manera cuadrática, es decir, O(n²).
+
+3. MEDICION DE TIEMPOS
+
+Utilicé el generador del MiniReto 5 para crear diferentes cantidades de ventas y medí el tiempo de ejecución con console.time() y console.timeEnd().
+
+Los resultados obtenidos fueron:
+
+- 1.000 ventas: 6.853 ms.
+- 2.000 ventas: 11.704 ms.
+- 4.000 ventas: 38.500 ms.
+- 8.000 ventas: 146.073 ms.
+- 16.000 ventas: 675.431 ms.
+- 100.000 ventas: 31.416 segundos.
+
+Al revisar los resultados observé que el tiempo aumenta considerablemente cuando crece la cantidad de registros. Esto se relaciona con el crecimiento cuadrático de la función.
+
+4. ESTIMACIONES
+
+Antes de ejecutar la prueba de 100.000 ventas, estimé que tardaría aproximadamente 26,38 segundos. Sin embargo, el resultado real fue de 31,416 segundos.
+
+La diferencia entre la estimación y el resultado real fue de aproximadamente un 19,1 %. Esto puede variar por las condiciones del computador, Node.js y los datos aleatorios generados.
+
+Para estimar el tiempo de un millón de ventas utilicé como referencia la medición real de 100.000 registros. Al multiplicar por diez la cantidad de ventas, el tiempo estimado aumenta cien veces si mantenemos el supuesto de crecimiento cuadrático.
+
+31,416 x 100 = 3.141,6 segundos
+
+Esto equivale aproximadamente a 52 minutos y 22 segundos. Por esta razón decidí no ejecutar la prueba de un millón de ventas.
+
+5. COSTO ADICIONAL DE includes()
+
+También identifiqué que la función utiliza el método includes() para comprobar si un cliente ya se encuentra dentro del arreglo recurrentes.
+
+Este método busca un elemento dentro del arreglo y, en el peor caso, puede revisar todos sus elementos. Esto representa un costo adicional a las comparaciones realizadas por los ciclos.
+
+Por lo tanto, el costo de includes() puede aumentar el trabajo de la función. En un peor caso, si se realizan muchas búsquedas sobre un arreglo de resultados que también crece, el costo podría llegar a ser cúbico, O(n³). Sin embargo, el crecimiento observado en estas mediciones se aproxima al comportamiento cuadrático.
+
+6. CLASIFICACION DE COMPLEJIDAD
+
+La función presenta un crecimiento cuadrático O(n²), principalmente por los dos ciclos anidados que comparan las ventas entre sí. El método includes() agrega un costo adicional de búsqueda.
+
+7. CONCLUSION PARA LA GERENTE
+
+Después de realizar las pruebas pude comprobar que el reporte funciona correctamente, pero tiene problemas cuando aumenta la cantidad de ventas.
+
+Esto sucede porque el sistema compara los registros entre sí para encontrar los clientes que han comprado varias veces. Cuando tenemos más ventas, necesita realizar muchas más comparaciones y el tiempo de espera aumenta considerablemente.
+
+Por eso, aunque funciona con historiales pequeños, no es la mejor solución para manejar grandes cantidades de información. Sería conveniente optimizar la forma en que se identifican los clientes recurrentes para que el reporte pueda responder más rápido.

@@ -5,10 +5,10 @@ const {
     ventaMayor,
     totalPorCiudad,
     primeraVenta
-} = require("./funciones");
+} = require("./functions");
 
 
-// Tamaños de los historiales que vamos a evaluar
+// Tamaños de los historiales
 const tamanos = [100, 1000, 10000, 100000];
 
 const resultados = [];
