@@ -315,3 +315,46 @@ Después de realizar las pruebas pude comprobar que el reporte funciona correcta
 Esto sucede porque el sistema compara los registros entre sí para encontrar los clientes que han comprado varias veces. Cuando tenemos más ventas, necesita realizar muchas más comparaciones y el tiempo de espera aumenta considerablemente.
 
 Por eso, aunque funciona con historiales pequeños, no es la mejor solución para manejar grandes cantidades de información. Sería conveniente optimizar la forma en que se identifican los clientes recurrentes para que el reporte pueda responder más rápido.
+
+COMPLEJIDAD ESPACIAL
+
+1. DESARROLLO DE LA ACTIVIDAD
+
+Durante este reto trabajé en el análisis de la complejidad espacial de diferentes funciones utilizadas para procesar las ventas del marketplace.
+
+El objetivo principal fue comprender que no solamente importa cuántas veces se recorre un arreglo, sino también cuánta memoria adicional se utiliza durante la ejecución de un algoritmo.
+
+Para esto, comparé dos formas de calcular el total de ventas de una ciudad: una utilizando métodos encadenados de JavaScript (map(), filter() y reduce()), y otra utilizando un único ciclo for...of.
+
+2. COMPARACIÓN DE LAS IMPLEMENTACIONES
+
+En la primera versión utilicé métodos encadenados. Esta implementación realiza cuatro recorridos y genera tres arreglos intermedios. Además, el primer map() crea copias de los objetos de venta para normalizar el nombre de la ciudad.
+
+En la segunda versión utilicé un ciclo for...of, que permite recorrer las ventas una sola vez, comparar las ciudades y acumular directamente los valores, sin crear arreglos intermedios.
+
+Ambas implementaciones tienen complejidad temporal O(n), porque recorren los elementos del arreglo. Sin embargo, su complejidad espacial es diferente:
+
+- Versión encadenada: O(n), porque crea arreglos y objetos temporales.
+- Versión de una sola pasada: O(1), porque utiliza únicamente variables auxiliares y un acumulador.
+
+3. ANÁLISIS DE OTRAS FUNCIONES
+
+También revisé la complejidad espacial de otras funciones del proyecto:
+
+- totalVendido() y unidadesVendidas(): O(1), porque utilizan variables acumuladoras.
+- ventaMayor(): O(1), porque conserva el registro de mayor valor y una variable para comparar.
+- ventasPorCiudadM(): O(n), porque utiliza filter() para crear un arreglo nuevo.
+- totalPorCiudad(): O(c), porque almacena los totales de las ciudades en un objeto.
+- unidadesPorProducto(): O(p), porque agrupa las unidades por producto.
+- topProductosPorValor(): O(p), porque crea un objeto agrupado y arreglos auxiliares para ordenar los productos.
+- ventasDelDia(): O(n), porque utiliza filter() y genera un arreglo nuevo.
+- clientesRecurrentes(): O(n) de espacio en el peor caso, porque almacena los clientes encontrados en un arreglo.
+
+Con este análisis comprendí que los métodos de JavaScript pueden facilitar la lectura del código, pero algunos generan estructuras adicionales que aumentan el consumo de memoria.
+
+4. COMPROBACIÓN DE RESULTADOS
+
+Para comprobar que las dos implementaciones realizan correctamente el mismo cálculo, preparé una prueba utilizando 10.000 ventas generadas.
+
+La idea es ejecutar ambas funciones con la misma información y comparar sus resultados. De esta manera puedo verificar que, aunque utilizan estrategias diferentes, obtienen el mismo total para la ciudad seleccionada.
+

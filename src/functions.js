@@ -1,4 +1,3 @@
-
 function totalVendido(ventas, contador) {
     let total = 0;
 
@@ -10,7 +9,6 @@ function totalVendido(ventas, contador) {
 
     return total;
 }
-
 
 function ventaMayor(ventas, contador) {
     if (ventas.length === 0) {
@@ -58,14 +56,12 @@ function totalPorCiudad(ventas, contador) {
     return totales;
 }
 
-
 // Función de complejidad constante
 function primeraVenta(ventas, contador) {
     contador.operaciones++;
 
     return ventas[0] || null;
 }
-
 
 module.exports = {
     totalVendido,
