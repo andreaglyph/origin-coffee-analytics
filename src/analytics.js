@@ -161,6 +161,7 @@ function ventasDelDia(ventas, fecha) {
         return venta.fecha === fecha;
     });
 }
+
 module.exports = {
     valorVenta,
     totalVendido,

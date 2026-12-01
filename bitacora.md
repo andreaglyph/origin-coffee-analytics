@@ -1,7 +1,7 @@
 BITÁCORA DE ANÁLISIS - CAFÉ ORIGEN (v0.1)
 
 1. DICCIONARIO DE DATOS
-------------------------------------------------------------
+
 A continuación se detalla cada propiedad presente en los registros del historial de ventas:
 
 - id (Number): Identificador único y secuencial de la transacción de venta.
@@ -14,7 +14,7 @@ A continuación se detalla cada propiedad presente en los registros del historia
 
 
 2. CASOS BORDE DETECTADOS Y DECISIONES DE CALIDAD
-------------------------------------------------------------
+
 Durante la exploración de los datos en datos.js, se identificaron tres problemas de calidad que requieren un manejo programático para evitar alteraciones en los indicadores de negocio:
 
 1. Inconsistencia de formato en cadenas de texto (Ciudades en minúscula):
@@ -165,7 +165,6 @@ En la versión anterior se acumulaba venta.precio en lugar de multiplicar venta.
 Corrección:
 Se creó la función valorVenta(venta), que multiplica la cantidad por el precio. Después se utilizó esta función dentro de reduce() para acumular correctamente el dinero generado por las ventas.
 
-
 ERROR 2: RESULTADO INCORRECTO EN VENTAS POR CIUDAD
 
 Síntoma:
@@ -192,3 +191,58 @@ Se utilizó trim() y toLowerCase() para normalizar los nombres. Después se comb
 CONCLUSIÓN DE LAS PRUEBAS
 
 Se reprodujeron los dos comportamientos incorrectos de las versiones anteriores y se verificó que las funciones corregidas producen los resultados esperados. Las pruebas permiten comprobar que los cálculos y las agrupaciones funcionan correctamente con los datos disponibles.
+
+GENERADOR DE VENTAS Y MEDICIÓN DE COMPLEJIDAD
+
+1. PREDICCIÓN ANTES DE REALIZAR LA MEDICIÓN
+
+Antes de ejecutar el código, pensamos que al aumentar la cantidad de ventas también aumentaría el número de operaciones de las funciones que recorren el arreglo.
+
+Nuestra predicción fue:
+
+- totalVendido: creemos que si multiplicamos las ventas por 10, las operaciones también aumentarán 10 veces, porque debe recorrer todas las ventas para calcular el total.
+
+- ventaMayor: pensamos que tendrá el mismo crecimiento, ya que necesita revisar y comparar cada venta para encontrar la de mayor valor.
+
+- totalPorCiudad: consideramos que también aumentará 10 veces, porque debe revisar cada venta para identificar su ciudad y acumular los valores.
+
+- primeraVenta: creemos que siempre tendrá una operación, sin importar cuántas ventas tenga el arreglo, porque solamente consulta el primer elemento.
+
+2. DESARROLLO DE LA ACTIVIDAD
+
+Primero creamos un generador de ventas utilizando listas fijas de productos, precios y ciudades. Después utilizamos valores aleatorios para asignar los clientes, productos, ciudades y cantidades de cada venta.
+
+Luego modificamos las funciones totalVendido, ventaMayor y totalPorCiudad para agregar un contador que nos permitiera saber cuántas operaciones realizaba cada una.
+
+También creamos la función primeraVenta para tener un ejemplo de complejidad constante y poder comparar su comportamiento con las demás.
+
+Finalmente, ejecutamos las funciones con diferentes cantidades de ventas: 100, 1.000, 10.000 y 100.000, y mostramos los resultados en una tabla utilizando console.table().
+
+3. RESULTADOS OBTENIDOS
+
+Al realizar las mediciones, obtuvimos los siguientes resultados:
+
+Función          100      1.000     10.000    100.000
+
+totalVendido     100      1.000     10.000    100.000
+ventaMayor       200      2.000     20.000    200.000
+totalPorCiudad   200      2.000     20.000    200.000
+primeraVenta     1        1         1         1
+
+4. COMPARACIÓN CON NUESTRA PREDICCIÓN
+
+Al comparar los resultados con lo que habíamos pensado inicialmente, comprobamos que nuestras predicciones fueron correctas.
+
+Las funciones totalVendido, ventaMayor y totalPorCiudad aumentaron proporcionalmente a la cantidad de ventas. Por cada aumento de 10 veces en los datos, también aumentaron 10 veces sus operaciones.
+
+En cambio, primeraVenta mantuvo siempre una operación, incluso cuando el arreglo tenía 100.000 ventas.
+
+5. CLASIFICACIÓN DE COMPLEJIDAD
+
+- totalVendido – O(n): porque recorre todas las ventas para sumar sus valores.
+
+- ventaMayor – O(n): porque revisa y compara cada venta para encontrar la de mayor valor.
+
+- totalPorCiudad – O(n): porque recorre las ventas y agrupa los valores según la ciudad.
+
+- primeraVenta – O(1): porque accede directamente al primer elemento del arreglo.
