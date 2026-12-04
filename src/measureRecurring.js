@@ -1,29 +1,47 @@
 const { generarVentas } = require("./generator");
-const { clientesRecurrentes } = require("./analytics");
 
-const tamanos = [100000];
+const {
+    clientesRecurrentes,
+    clientesRecurrentesSet,
+    comprasPorCliente
+} = require("./analytics");
 
+function medir(nombre, funcion, ventas) {
+    console.time(nombre);
+
+    const resultado = funcion(ventas);
+
+    console.timeEnd(nombre);
+
+    return resultado.length;
+}
+
+const cantidades = [1000, 10000, 100000];
 const resultados = [];
 
-for (const n of tamanos) {
+for (const cantidad of cantidades) {
+    console.log(`\n========== ${cantidad} VENTAS ==========`);
 
-    // Generar las ventas antes de medir
-    const ventas = generarVentas(n);
+    // Generamos los datos antes de iniciar el cronómetro
+    const ventas = generarVentas(cantidad);
 
-    // Medir el tiempo de ejecución
-    const etiqueta = `Ventas: ${n}`;
+    let original = "No ejecutada";
 
-    console.time(etiqueta);
+    // La original solo se ejecuta hasta 10.000 ventas
+    if (cantidad <= 10000) {
+        original = medir("Original", clientesRecurrentes, ventas);
+    }
 
-    const recurrentes = clientesRecurrentes(ventas);
-
-    console.timeEnd(etiqueta);
+    const set = medir("Set", clientesRecurrentesSet, ventas);
+    const map = medir("Map", comprasPorCliente, ventas);
 
     resultados.push({
-        ventas: n,
-        clientesRecurrentes: recurrentes.length
+        ventas: cantidad,
+        original,
+        set,
+        map
     });
 }
 
-console.log("\nResumen de registros:");
+console.log("\nRESUMEN DE RESULTADOS:");
 console.table(resultados);

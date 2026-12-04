@@ -358,3 +358,123 @@ Para comprobar que las dos implementaciones realizan correctamente el mismo cál
 
 La idea es ejecutar ambas funciones con la misma información y comparar sus resultados. De esta manera puedo verificar que, aunque utilizan estrategias diferentes, obtienen el mismo total para la ciudad seleccionada.
 
+# MiniReto 9 – Clientes recurrentes en tiempo lineal
+
+## 1. Entender el problema
+
+El objetivo fue optimizar el reporte de clientes recurrentes del marketplace Café Origen para que pudiera procesar 100.000 ventas en menos de un segundo.
+
+- **Entrada:** un arreglo de ventas que contiene información de los clientes.
+- **Salida:** un arreglo con los clientes que realizaron más de una compra.
+- **Restricciones:** las tres implementaciones deben devolver los mismos clientes y las versiones optimizadas deben procesar 100.000 ventas en menos de un segundo.
+- **Consideración:** el orden de los resultados puede cambiar, por lo que es necesario ordenarlos antes de compararlos.
+
+## 2. Ejemplos y casos borde
+
+Para comprender el comportamiento esperado, consideré los siguientes casos:
+
+| Caso | Entrada | Resultado esperado |
+|---|---|---|
+| Cliente repetido | Andrea, Carlos, Andrea | Andrea |
+| Varios clientes repetidos | Andrea, Carlos, Andrea, Carlos | Andrea y Carlos |
+| Sin clientes repetidos | Andrea, Carlos, Laura | Arreglo vacío |
+| Arreglo vacío | Sin ventas | Arreglo vacío |
+| Un solo cliente | Andrea | Arreglo vacío |
+
+Estos casos permiten comprobar que un cliente debe aparecer una sola vez en el resultado, aunque haya realizado varias compras.
+
+## 3. Fuerza bruta
+
+La versión original utiliza dos ciclos `for` para comparar cada venta con las siguientes. Cuando encuentra dos ventas del mismo cliente, comprueba que ese cliente todavía no esté en el arreglo de recurrentes utilizando `includes()`.
+
+La complejidad temporal se considera O(n²) en el análisis del ejercicio, debido a las comparaciones entre pares de ventas. Además, `includes()` puede realizar búsquedas lineales adicionales.
+
+La complejidad espacial es O(n) en el peor caso, porque se almacenan los clientes recurrentes.
+
+El principal problema es que se repiten muchas comparaciones a medida que aumenta la cantidad de ventas.
+
+## 4. Optimizar la solución
+
+Para eliminar las comparaciones repetidas implementé dos alternativas.
+
+**Solución con Set**
+
+Utilicé dos conjuntos:
+
+- `vistos`: almacena los clientes que ya aparecieron.
+- `recurrentes`: almacena los clientes que aparecen más de una vez.
+
+Con `has()` puedo consultar si un cliente ya existe y con `add()` puedo agregarlo sin duplicados.
+
+La complejidad temporal esperada es O(n), porque recorro las ventas una sola vez y las operaciones de búsqueda e inserción tienen un costo promedio constante.
+
+La complejidad espacial es O(u), donde u representa la cantidad de clientes únicos.
+
+**Solución con Map**
+
+Utilicé un `Map` para almacenar cada cliente y la cantidad de compras que realizó.
+
+Primero cuento las compras de cada cliente utilizando `has()`, `get()` y `set()`. Después recorro el mapa para obtener aquellos clientes que tienen más de una compra.
+
+La complejidad temporal esperada es O(n) y la complejidad espacial es O(u).
+
+## 5. Implementar
+
+Implementé las tres funciones:
+
+- `clientesRecurrentes()`: versión original con ciclos anidados.
+- `clientesRecurrentesSet()`: versión optimizada con dos conjuntos Set.
+- `comprasPorCliente()`: versión optimizada con Map.
+
+Conservé la versión original para poder comparar los resultados y medir las diferencias de rendimiento.
+
+## 6. Probar y medir
+
+Primero comparé las tres implementaciones con los datos del Día 1 y con 5.000 ventas generadas.
+
+Para verificar que los resultados fueran iguales, ordené los arreglos antes de compararlos, ya que el orden de los clientes puede cambiar entre las implementaciones.
+
+Después utilicé `console.time()` y `console.timeEnd()` para medir los tiempos de ejecución con 1.000, 10.000 y 100.000 ventas.
+
+### Resultados de rendimiento
+
+| Cantidad de ventas | Original | Set | Map |
+|---:|---:|---:|---:|
+| 1.000 | 9.7 ms | 0.14 ms | 0.21 ms |
+| 10.000 | 254.435 ms | 1.943 ms | 1.195 ms |
+| 100.000 | No ejecutada | 9.106 ms | 11.313 ms |
+
+La versión original no se ejecutó con 100.000 ventas debido a su alto costo de ejecución.
+
+### Resultados de clientes recurrentes
+
+| Cantidad de ventas | Original | Set | Map |
+|---:|---:|---:|---:|
+| 1.000 | 270 | 270 | 270 |
+| 10.000 | 2.668 | 2.668 | 2.668 |
+| 100.000 | No ejecutada | 26.594 | 26.594 |
+
+Las versiones optimizadas encontraron la misma cantidad de clientes recurrentes que la versión original en las pruebas donde se ejecutaron las tres.
+
+### Intercambio entre tiempo y memoria
+
+La optimización permitió pasar de una complejidad temporal O(n²) a una complejidad esperada O(n).
+
+Sin embargo, esta mejora implica utilizar memoria adicional:
+
+- Set almacena los clientes que ya aparecieron y los que son recurrentes.
+- Map almacena cada cliente y la cantidad de compras realizadas.
+
+Por lo tanto, se utiliza memoria adicional O(u), donde u representa la cantidad de clientes únicos. En el peor caso puede llegar a O(n).
+
+Considero que este intercambio es conveniente para el marketplace, porque se necesita priorizar la velocidad de respuesta de los reportes.
+
+### Conclusión
+
+Este reto me permitió comprender cómo las estructuras de datos influyen directamente en el rendimiento de un algoritmo.
+
+La versión original realizaba demasiadas comparaciones cuando aumentaba la cantidad de ventas. Al implementar Set y Map pude evitar ese trabajo repetido y obtener una solución mucho más eficiente.
+
+En las mediciones, Set procesó 100.000 ventas en 9.106 ms y Map en 11.313 ms. Ambas versiones cumplieron el requisito de responder en menos de un segundo.
+
+También comprendí que optimizar un algoritmo puede implicar utilizar más memoria para reducir el tiempo de ejecución. En este caso, considero que es un intercambio adecuado para las necesidades del marketplace.

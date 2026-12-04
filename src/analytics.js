@@ -182,6 +182,71 @@ function clientesRecurrentes(ventas) {
 }
 
 
+// Versión original: fuerza bruta
+function clientesRecurrentes(ventas) {
+    const recurrentes = [];
+
+    for (let i = 0; i < ventas.length; i++) {
+        for (let j = i + 1; j < ventas.length; j++) {
+            if (
+                ventas[i].cliente === ventas[j].cliente &&
+                !recurrentes.includes(ventas[i].cliente)
+            ) {
+                recurrentes.push(ventas[i].cliente);
+            }
+        }
+    }
+
+    return recurrentes;
+}
+
+// Versión optimizada con Set
+function clientesRecurrentesSet(ventas) {
+    const vistos = new Set();
+    const recurrentes = new Set();
+
+    for (const venta of ventas) {
+        const cliente = venta.cliente;
+
+        if (vistos.has(cliente)) {
+            recurrentes.add(cliente);
+        } else {
+            vistos.add(cliente);
+        }
+    }
+
+    return [...recurrentes];
+}
+
+// Versión optimizada con Map
+function comprasPorCliente(ventas) {
+    const compras = new Map();
+
+    // Contar cuántas compras tiene cada cliente
+    for (const venta of ventas) {
+        const cliente = venta.cliente;
+
+        if (compras.has(cliente)) {
+            compras.set(cliente, compras.get(cliente) + 1);
+        } else {
+            compras.set(cliente, 1);
+        }
+    }
+
+    // Obtener los clientes que compraron más de una vez
+    const recurrentes = [];
+
+    for (const [cliente, cantidad] of compras) {
+        if (cantidad > 1) {
+            recurrentes.push(cliente);
+        }
+    }
+
+    return recurrentes;
+}
+
+
+
 module.exports = {
     valorVenta,
     totalVendido,
@@ -197,5 +262,7 @@ module.exports = {
     topProductosPorValor,
     ventasDelDia,
 
-    clientesRecurrentes
+    clientesRecurrentes,
+    clientesRecurrentesSet,
+    comprasPorCliente
 };
